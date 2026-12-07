@@ -1,0 +1,30 @@
+\begin{thebibliography}{1}
+
+\bibitem{aw}
+Shaza Abdallah and David Wajc.
+\newblock Price of ignorance in pairwise-independent prophet inequalities.
+\newblock \href{https://arxiv.org/abs/2612.01408v1}{arXiv:2612.01408v1
+  [cs.DS]}, 2026.
+
+\bibitem{cglw}
+Ioannis Caragiannis, Nick Gravin, Pinyan Lu, and Zihe Wang.
+\newblock Relaxing the independence assumption in sequential posted pricing,
+  prophet inequality, and random bipartite matching.
+\newblock In {\em Web and Internet Economics}, pages 131--148. Springer, 2021.
+
+\bibitem{dkp}
+Shaddin Dughmi, Yusuf~Hakan Kalayci, and Neel Patel.
+\newblock Limitations of stochastic selection with pairwise independent priors.
+\newblock \href{https://arxiv.org/abs/2310.05240v3}{arXiv:2310.05240v3}, 2024.
+
+\bibitem{gms}
+Giordano Giambartolomei, Frederik Mallmann-Trenn, and Raimundo Saona.
+\newblock Prophet inequalities: Separating random order from order selection.
+\newblock \href{https://arxiv.org/abs/2304.04024v6}{arXiv:2304.04024v6}, 2024.
+
+\bibitem{ghkl}
+Anupam Gupta, Jinqiao Hu, Gregory Kehne, and Roie Levin.
+\newblock Pairwise-independent contention resolution.
+\newblock \href{https://arxiv.org/abs/2406.15876}{arXiv:2406.15876}, 2024.
+
+\end{thebibliography}

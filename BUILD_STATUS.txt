@@ -1,0 +1,48 @@
+Sharper Bounds for Pairwise-Independent Prophet Inequalities
+Local preprint build, 2026-12-07
+
+Paper                         PASS
+  The distributed source set was copied from the Git index into an empty
+  directory. From its paper directory, all four commands exited 0.
+    pdflatex -halt-on-error main.tex
+    bibtex main
+    pdflatex -halt-on-error main.tex
+    pdflatex -halt-on-error main.tex
+  All three LaTeX passes and the BibTeX run had 0 warnings and 0 errors.
+  Undefined references or citations: 0. Overfull or underfull boxes: 0.
+  Build tools: pdfTeX 1.40.25 and BibTeX 0.99d (TeX Live 2023/Debian).
+  PDF: 8 pages. Title, author, linked ORCID and section outline checked.
+  All 17 ratios and support sizes in Table 1 match the verification transcript.
+  The generated main.aux and main.bbl provide resolved references on pass 1.
+
+Lean                          PASS
+  Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474.
+  From the repository root:
+    PATH="$HOME/.elan/bin:$PATH" lake --dir "$HOME/open-math-agents/.oma/formal-conjectures" env lean lean/PairwiseProphet.lean
+  Exit 0, warnings 0, proof placeholders 0. All 13 declarations report exactly
+  [propext, Classical.choice, Quot.sound]. Output matches lean/verification.log.
+  The same check passed from the clean copy with the shared environment mounted
+  read-only. The repository's own Lake configuration also produced the same
+  report using the matching cached dependencies.
+  Scope: algebra, pointwise and limiting inequalities, and logarithmic costs.
+  The probabilistic proofs are given in the manuscript.
+
+Exact computations            PASS
+  Python 3.12.3, standard library only. From the root of the clean copy:
+    OPENBLAS_NUM_THREADS=1 python3 -B -S scripts/verify.py > results.actual
+    diff -u scripts/results.txt results.actual
+  Both exit 0. The transcript and certificate JSON are also byte-identical
+  to their counterparts in the supplied probe. The 17 fixed-marginal LPs
+  pass exact primal/dual and independent stopping-DP checks.
+
+Metadata                      PASS
+  CITATION.cff validated against the CFF 1.2.0 schema. The Zenodo JSON parses
+  with publication/preprint type, cc-by-4.0 license and the author's ORCID.
+  The manuscript carries CC BY 4.0. The code and certificates carry MIT.
+  Zenodo DOI pending. Correspondence is a local draft.
+
+SHA-256 of the distributed artifacts
+fbcc122a90c380b5ffa8013de3819167074112e9ff41feebe799b8efe8d1fe9d  paper/main.pdf
+dfcf21f5ce7a8dff8df4b5f356e83ae2576852b61f3dfe3f39dfec2442def31b  scripts/lp_certificates.json
+02914f82f0e6043f9cc0c67b6b192ca11229363afd86780c307ada0d25bcc407  scripts/results.txt
+429289d61d13247efd85d7086b93e668f348d95f78517057d26205f4131a5bc1  lean/verification.log

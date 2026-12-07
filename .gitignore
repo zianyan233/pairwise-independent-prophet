@@ -1,0 +1,7 @@
+.build/
+.lake/
+__pycache__/
+*.py[cod]
+/paper/*.blg
+/paper/*.log
+/paper/*.out

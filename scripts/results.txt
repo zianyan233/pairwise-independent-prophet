@@ -1,0 +1,38 @@
+v1 formula enclosures: (0.439857,0.439859), (0.529854,0.529855)
+Seven arrivals, 16 atoms, q=1/975: aware=1, prophet=55/26, ratio=26/55
+Exact count-family scan n=4, r=2..2: smallest 11700/22409 at r=2
+Exact count-family scan n=5, r=2..3: smallest 20475/42548 at r=3
+Exact count-family scan n=6, r=2..4: smallest 202800/427769 at r=4
+Exact count-family scan n=7, r=2..5: smallest 26/55 at r=4
+Exact count-family scan n=8, r=2..6: smallest 148200/314083 at r=4
+Exact count-family scan n=9, r=2..7: smallest 150150/318629 at r=4
+Exact count-family scan n=10, r=2..8: smallest 260000/552267 at r=4
+Exact count-family scan n=11, r=2..9: smallest 20475/43523 at r=4
+Exact count-family scan n=12, r=2..10: smallest 48360/102857 at r=4
+Four arrivals, q=1/100: aware=7/6, prophet=85/36, ratio=42/85
+Four arrivals, q=1/1000: aware=7/6, prophet=1709/720, ratio=840/1709
+Four-arrival limit: 28/57. Three-arrival fixed-order minimax: 1/2 (analytic).
+General upper: 3/(11-sqrt(21)) in (0.467477,0.467478)
+Rational limits: mixture 3/4 gives 4880/10439, size 4 alone gives 36/77
+Random-order guarantees: dense > 0.530917, sparse > 0.530799
+All n, uniform independent order: CR >= 530799/1000000
+Random-order sparse branch: exact order/tie averaging on 4 arrivals passed.
+Random-order dense branch: exact order/tie averaging on 25 arrivals passed.
+Certified fixed-marginal LP | three binary | ratio 75/131 | 8 atoms
+Certified fixed-marginal LP | three ternary | ratio 144/205 | 14 atoms
+Certified fixed-marginal LP | four asymmetric | ratio 42/85 | 7 atoms
+Certified fixed-marginal LP | n=5 r=2 q=1/600 | ratio 1200/2197 | 10 atoms
+Certified fixed-marginal LP | n=5 r=3 q=1/600 | ratio 1800/3739 | 8 atoms
+Certified fixed-marginal LP | n=6 r=2 q=1/600 | ratio 3000/5317 | 15 atoms
+Certified fixed-marginal LP | n=6 r=3 q=1/600 | ratio 900/1873 | 13 atoms
+Certified fixed-marginal LP | n=6 r=4 q=1/600 | ratio 15600/32893 | 10 atoms
+Certified fixed-marginal LP | n=7 r=2 q=1/600 | ratio 360/623 | 21 atoms
+Certified fixed-marginal LP | n=7 r=3 q=1/600 | ratio 1320/2749 | 21 atoms
+Certified fixed-marginal LP | n=7 r=4 q=1/600 | ratio 96/203 | 16 atoms
+Certified fixed-marginal LP | n=7 r=5 q=1/600 | ratio 12600/26591 | 12 atoms
+Certified fixed-marginal LP | n=8 r=2 q=1/600 | ratio 2100/3569 | 28 atoms
+Certified fixed-marginal LP | n=8 r=3 q=1/600 | ratio 11700/24373 | 23 atoms
+Certified fixed-marginal LP | n=8 r=4 q=1/600 | ratio 11400/24151 | 28 atoms
+Certified fixed-marginal LP | n=8 r=5 q=1/600 | ratio 375/793 | 19 atoms
+Certified fixed-marginal LP | seven 26/55 witness | ratio 26/55 | 16 atoms
+17 exact primal/dual pairs verified, each with an independent stopping DP.

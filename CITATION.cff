@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results or the accompanying verification code."
+title: "Sharper Bounds for Pairwise-Independent Prophet Inequalities"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+license: MIT
+keywords:
+  - prophet inequalities
+  - pairwise independence
+  - optimal stopping
+  - prophet secretary
+preferred-citation:
+  type: unpublished
+  title: "Sharper Bounds for Pairwise-Independent Prophet Inequalities"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  month: 12
+  notes: "Preprint, December 7, 2026. Manuscript licensed under CC BY 4.0."

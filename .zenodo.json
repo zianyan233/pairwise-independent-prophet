@@ -1,0 +1,21 @@
+{
+  "title": "Sharper Bounds for Pairwise-Independent Prophet Inequalities",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-07",
+  "creators": [
+    {
+      "name": "Wang, Yuanhongde",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "description": "<p>For single-choice stopping under pairwise independence, the all-horizon adversarial-order competitive ratio is at most 3/(11 − √21). An explicit seven-arrival law attains 26/55. Under an independent uniform order, a correlation-blind randomized threshold guarantees 0.530799 at every horizon. The fixed-known-order minimax ratio is 1/2 at three arrivals, and a four-arrival family tends to 28/57. The accompanying software replays 17 exact primal–dual certificates and independently evaluates optimal stopping on the certified laws.</p><p>The manuscript is licensed under CC BY 4.0. The verification software and certificates are licensed under MIT.</p>",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "prophet inequalities",
+    "pairwise independence",
+    "optimal stopping",
+    "prophet secretary",
+    "cs.DS"
+  ]
+}

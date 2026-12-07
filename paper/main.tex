@@ -1,0 +1,541 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks,pdfauthor={Yuanhongde Wang},
+  pdftitle={Sharper Bounds for Pairwise-Independent Prophet Inequalities},
+  pdfsubject={cs.DS: single-choice optimal stopping}]{hyperref}
+\usepackage{bookmark}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\adv}{C_{\mathrm{adv}}}
+\newcommand{\secra}{C_{\mathrm{sec}}}
+\DeclareMathOperator{\Ber}{Ber}
+\raggedbottom
+\title{Sharper Bounds for Pairwise-Independent\\Prophet Inequalities}
+\author{Yuanhongde Wang\thanks{This manuscript was developed from a computational research
+  probe with generative AI assistance in proof development, writing, and code.
+  Exact rational computations check the finite laws and LP certificates. Lean checks
+  algebraic and logarithmic inequalities. The text gives the probability and limit arguments.}\\[2pt]
+  \small\href{https://orcid.org/0009-0002-0915-1481}{ORCID 0009-0002-0915-1481}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A gambler may accept one of a sequence of nonnegative, pairwise-independent
+rewards. In adversarial order we give a family for which the ratio of the
+optimal stopping value to the expected maximum tends to
+\(3/(11-\sqrt{21})<0.467478\), improving the upper bound \(525/1109\)
+of Abdallah and Wajc. A seven-arrival instance attains \(26/55\).
+Under an independent uniform arrival order, a randomized threshold chosen
+from the marginals guarantees \(0.530799\) at every horizon. The policy uses
+the expected number of items eligible at a second price to choose its
+threshold distribution. For three arrivals in a fixed known order, the
+minimax ratio is exactly \(1/2\) with or without knowledge of the joint law.
+Four arrivals suffice for a family tending to \(28/57\).
+Seventeen rational primal--dual certificates give exact worst-coupling
+ratios for specified marginals, including the seven-arrival example.
+\end{abstract}
+
+\section{Introduction}
+
+Pairwise independence fixes how any two rewards co-occur. After two
+observations, however, a gambler's forecast for a third reward can change
+completely. This distinction affects both sides of a prophet inequality.
+It allows a hard instance to associate a large final prize with a particular
+pattern of early hits. It also leaves enough independence for a policy to
+estimate how many other items can precede a valuable one.
+
+For the single-item problem, Caragiannis et al.~\cite{cglw} obtained a
+constant guarantee from posted prices. Subsequent work developed contention
+resolution under pairwise independence \cite{ghkl} and exhibited limitations
+for general matroids \cite{dkp}. Abdallah and Wajc~\cite{aw} separated the
+single-item problems in adversarial and random order. Their adversarial
+upper bound is \(525/1109\), strictly above \(0.473\). Their random-order
+lower bound is
+\[
+ \left(\frac{1+\sqrt5}{2}+\log\frac{3+\sqrt5}{4}\right)^{-1}
+ \in (0.529854,0.529855).
+\]
+We compare with the formulas in version 1 of their preprint. Its concluding
+section mentions further adversarial improvements whose values and
+constructions are unspecified.
+
+\paragraph{Model.}
+Fix a horizon \(n\ge1\) and an ordered list \(F=(F_1,\dots,F_n)\) of
+nonnegative integrable reward distributions. Write \(\mathcal D(F)\) for
+the joint laws \(D\) with these marginals such that \(V_i\) and \(V_j\)
+are independent for every \(i\ne j\). Put \(M=\max_i V_i\) and
+\(P(D)=\E_D M>0\). A policy sees the identity and value of each arrival,
+retains its history, and may accept once. Rejection of every item pays zero.
+In adversarial order the index order is fixed in advance. We allow the
+gambler to know it, including on the hard instances. In prophet secretary
+an independent uniform permutation determines the order, and the online
+expectation includes this permutation.
+
+Let \(G(B,D)\) be the expected reward of policy \(B\), including its private
+randomness. The correlation-aware optimum is \(A(D)=\sup_B G(B,D)\).
+For each order model the aware and blind constants at horizon \(n\) are
+\begin{align*}
+ C_n^{\rm aware}
+ &=\inf_F\inf_{D\in\mathcal D(F)} \frac{A(D)}{P(D)},&
+ C_n^{\rm blind}
+ &=\inf_F\sup_B\inf_{D\in\mathcal D(F)}\frac{G(B,D)}{P(D)}.
+\end{align*}
+A blind policy may depend on the marginals and on its observations. Its
+rule is chosen before the coupling is specified. Taking the infimum over
+\(n\) gives the all-horizon constants. By \cite[Theorem~3.1]{aw}, blind and
+aware competitive ratios agree in the two models. Write \(\adv,\secra\)
+for the respective all-horizon ratios. The all-horizon price of ignorance
+uses \(A(D)\) in the denominator of the blind ratio. It also equals the
+competitive ratio in each model by \cite[Theorems~3.16 and~3.19]{aw}.
+That transfer can increase the horizon.
+
+\paragraph{Results.}
+In Section~\ref{sec:hard}, varying the number of simultaneous middle hits
+while keeping the same first two factorial moments gives
+\(\adv\le 3/(11-\sqrt{21})\). In Section~\ref{sec:small}, randomizing over
+two simple policies gives the exact three-arrival ratio, and an asymmetric
+four-arrival law separates the next horizon. In Section~\ref{sec:secretary},
+one additional query to the marginal tails suffices for a blind threshold
+rule with \(\secra\ge 530799/10^6\). Section~\ref{sec:lp} gives the LP
+certificates and their scope.
+
+\section{Adversarial order and the number of simultaneous hits}
+\label{sec:hard}
+
+The hard instance in \cite[Theorem~4.1]{aw} has \(k\) interchangeable
+middle positions. A final prize can occur when exactly one of them is
+active. In their construction the only way to have two hits is to have
+all \(k\). We allow a collision involving \(r\) positions, with \(r\)
+chosen separately from \(k\).
+
+\begin{lemma}\label{lem:count}
+Fix \(2\le r\le k\) and let \(d=(k-1)/k\). Draw \(T\) with
+\[
+ \Prob(T=0)=d/r,\qquad \Prob(T=1)=1-d/(r-1),\qquad
+ \Prob(T=r)=d/[r(r-1)].
+\]
+Given \(T\), choose a uniform \(T\)-subset of the \(k\) positions. Its
+indicators \(I_1,\ldots,I_k\) are pairwise independent with mean \(1/k\).
+The conclusion holds for any mixture over \(r\) at the same \(k\).
+\end{lemma}
+\begin{proof}
+The probabilities sum to one and give \(\E T=1\) and
+\(\E[T(T-1)]=d\). Conditional uniformity gives
+\(\Prob(I_i=1)=\E T/k\) and
+\(\Prob(I_i=I_j=1)=\E[T(T-1)]/[k(k-1)]=1/k^2\).
+These two identities determine the two-bit law and persist under mixing.
+This is the uniform-subset moment calculation of \cite[Lemma~2.5]{aw}.
+\end{proof}
+
+Write \(z=\Prob(T=0)\), \(b=\Prob(T=1)\), \(a=1/(1-z)\).
+For \(0<q\le b\), draw a bit \(Z\) with success probability \(q/b\)
+on a singleton using an independent coin. On every other subset set
+\(Z=0\). Then \(\Prob(Z=1)=q\), and uniformity of the singleton gives
+\(\Prob(I_i=Z=1)=q/k\). Scaling these bits and adjoining the initial unit gives
+the pairwise-independent rewards
+\begin{equation}\label{eq:law}
+       1,\quad aI_1,\ldots,aI_k,\quad (ab/q)Z .
+\end{equation}
+
+\begin{lemma}\label{lem:value}
+For the law in \eqref{eq:law}, \(A(D)=1\) and \(P(D)=1+z+a(b-q)\).
+\end{lemma}
+\begin{proof}
+Consider a gambler who has already rejected the initial unit and now learns
+the entire middle subset. On a singleton, taking the hit earns \(a\) and
+waiting for the last prize earns \(a\) in conditional expectation. On a
+larger subset, the largest remaining reward is \(a\). On the empty set
+all remaining rewards vanish. Even with this extra information the
+continuation value is at most \(a(1-z)=1\). Taking the first middle hit
+achieves this value, and accepting the initial unit achieves it as well.
+
+Before the last arrival the expected maximum is \(z+a(1-z)=1+z\).
+Each successful final prize replaces a singleton hit of value \(a\) by
+\(ab/q\ge a\), which adds \(q(ab/q-a)\) in expectation.
+\end{proof}
+
+\begin{proposition}\label{prop:seven}
+Seven arrivals suffice for an aware-to-prophet ratio of \(26/55\).
+\end{proposition}
+\begin{proof}
+Take \(k=5,\ r=4,\ q=1/975\). Then \(z=1/5,\ b=11/15,\ a=5/4\)
+and the final nonzero value is \(3575/4\). The sixteen atoms consist
+of the empty set, two outcomes for each of five singletons, and five
+four-element subsets. Lemma~\ref{lem:value} gives
+\[
+ P(D)=1+\frac15+\frac{11}{12}-\frac1{780}=\frac{55}{26},
+ \qquad
+ \frac{A(D)}{P(D)}=\frac{26}{55}<\frac{473}{1000}<\frac{525}{1109}.
+\]
+Appending deterministic zeros preserves both values at every larger horizon.
+\end{proof}
+
+\begin{theorem}\label{thm:limit}
+The all-horizon adversarial-order competitive ratio satisfies
+\[
+ \adv\ \le\ \frac{3}{11-\sqrt{21}}\ <\ \frac{467478}{10^6}.
+\]
+\end{theorem}
+\begin{proof}
+For each \(k\ge5\), mix sizes \(4,5\) with weights \(w,1-w\).
+Take \(q\downarrow0\) at fixed \(k\), and then \(k\to\infty\).
+The limiting probabilities are
+\[
+ z=\frac15+\frac{w}{20},\qquad b=\frac34-\frac{w}{12}
+   =\frac{13}{12}-\frac53z .
+\]
+Put \(x=1-z\). As \(w\) ranges over \([0,1]\), \(x\) ranges over
+\([3/4,4/5]\). The limiting prophet value in Lemma~\ref{lem:value} is
+\[
+ 1+z+\frac{b}{1-z}=\frac{11}{3}-x-\frac{7}{12x}.
+\]
+Its maximum occurs at \(x_*=\sqrt{21}/6\in(3/4,4/5)\), since the loss
+relative to that choice is \((x-x_*)^2/x\). The maximum is therefore
+\((11-\sqrt{21})/3\). The constant \(\adv\) is at most the ratio of
+each finite instance, so it is at most the iterated limit of these
+ratios. By continuity rational weights approaching the maximizing weight
+give the same bound. Squaring rational bounds for \(\sqrt{21}\) places
+the resulting ratio in \((0.467477,0.467478)\).
+\end{proof}
+
+The pure choice \(r=4\) gives \(36/77\) in the limit. Already \(w=3/4\)
+gives \(z=19/80,\ b=11/16\) and ratio \(4880/10439\).
+The seven-arrival ratio is attained, and Section~\ref{sec:lp} certifies it for its marginals.
+Theorem~\ref{thm:limit} optimizes a limiting two-size mixture. Whether a
+finite law attains that constant, or another family improves it, is open.
+
+\section{Three and four arrivals in a fixed known order}
+\label{sec:small}
+
+\begin{theorem}\label{thm:three}
+At horizon three the blind and aware minimax ratios are both \(1/2\).
+\end{theorem}
+\begin{proof}
+Let \(m=\E V_3\). Choose \(i\) uniformly from \(\{1,2\}\), independently
+of the rewards. Ignore the other early observation. Accept \(V_i\) when
+\(V_i\ge m\), and otherwise accept \(V_3\). For each choice of \(i\),
+independence of \(V_i,V_3\) gives expected reward
+\[
+ \E[V_i{\bf1}_{V_i\ge m}]+m\,\Prob(V_i<m)=m+\E(V_i-m)^+ .
+\]
+Every realization satisfies
+\[
+ M\le V_3+m+(V_1-m)^++(V_2-m)^+ .
+\]
+The mixture of the two policies therefore earns at least \(\E M/2\).
+The proof uses only independence of each early reward from the last one.
+
+For the upper bound, take \(0,1,\varepsilon^{-1}Y\), where
+\(Y\sim\Ber(\varepsilon)\) and \(0<\varepsilon<1\). These rewards are
+fully independent. At the unit, acceptance and continuation both have
+value \(1\). The prophet's value is \(2-\varepsilon\). Thus even the
+aware ratio tends to \(1/2\) as \(\varepsilon\downarrow0\).
+\end{proof}
+
+\begin{proposition}\label{prop:four}
+There is a four-arrival family with aware ratio tending to \(28/57<1/2\).
+A finite member has ratio \(42/85\).
+\end{proposition}
+\begin{proof}
+Draw independent bits \(I,J\) of means \(1/2,1/6\). Choose \(0<q\le1/100\).
+To define a bit \(Z\) of mean \(q\), assign mass \(q\lambda_{ij}\) to
+\((I,J,Z)=(i,j,1)\) and the residual product mass to \((i,j,0)\).
+Use the rewards \(7/6,(4/3)I,2J,Z/q\). The table gives the law and the
+conditional mean of the last reward after observing the middle two.
+\[
+\begin{array}{lcccc}
+\toprule
+ (i,j) & (0,0)&(0,1)&(1,0)&(1,1)\\
+\midrule
+ p_{ij}=\Prob(I=i,J=j)  &5/12&1/12&5/12&1/12\\
+ \lambda_{ij}            &1/3&1/6&1/2&0\\
+ \E[Z/q\mid i,j]=\lambda_{ij}/p_{ij}&4/5&2&6/5&0\\
+\bottomrule
+\end{array}
+\]
+All residual masses are nonnegative. Given \(Z=1\), the one-coordinate
+means are still \(1/2,1/6\), proving pairwise independence. At the third
+arrival compare \(2j\) with the last row of the table. Given \(I=0\),
+the optimal continuation at the second arrival yields
+\((5/6)(4/5)+(1/6)2=1\). Given \(I=1\), continuation yields
+\((5/6)(6/5)+(1/6)2=4/3\), tying the current reward. The first arrival
+therefore ties continuation at \(7/6\).
+
+The maximum before the last arrival has mean \(11/8\) under \(p\) and
+mean \(25/18\) under \(\lambda\). The final prize exceeds every earlier
+value on success. Hence \(P(D)=11/8+1-25q/18\). At \(q=1/100\) the
+ratio is \(42/85\), and its limit is \((7/6)/(19/8)=28/57\).
+\end{proof}
+
+Padding a shorter instance with zeros cannot improve its aware ratio.
+Together with Theorem~\ref{thm:three}, this identifies four as the
+first known-order horizon at which a ratio strictly below one half is
+possible. The exact four-arrival infimum remains undetermined.
+
+\section{A marginal-dependent threshold in random order}
+\label{sec:secretary}
+
+\begin{theorem}\label{thm:sec}
+For every horizon \(n\), a correlation-blind randomized threshold in
+prophet secretary earns at least \((530799/10^6)\E M\).
+\end{theorem}
+
+The policy draws one price before the first arrival and accepts the first
+eligible reward. Following \cite[Section~5]{aw}, we calibrate a high price
+by the expected number of eligible items. The choice of distribution over
+prices also uses the expected number of eligible items at a lower price.
+When this number is large, the lower price leads to a sale with high
+probability. When it is small, an item well above the high price can still
+win with substantial probability at the lower price.
+
+\paragraph{Calibration.}
+Set \(s=3/4,\ \beta=1-s/2=5/8,\ \ell=7/8,\ h=20\).
+Let \(\tau\) be a \((1-s/n)\)-quantile of the equally weighted mixture
+\(n^{-1}\sum_i F_i\). Then
+\(\sum_i\Prob(V_i>\tau)\le s\le\sum_i\Prob(V_i\ge\tau)\).
+At the high price admit all strict exceedances. Admit each tie independently
+with common probability \(\theta\) that brings the expected eligible count
+to \(s\). If the total tie mass is zero, take \(\theta=0\). At every lower
+price admit ties with certainty. Write \(G_*\) for the gain in expectation
+at the high price and \(L=\sum_i \E(V_i-\tau)^+\). For \(0<u<1\) let
+\[
+ G_u=\text{expected gain at price }u\tau,\quad
+ U(u)=\Prob(M\ge u\tau),\quad S(u)=\sum_i\Prob(V_i\ge u\tau).
+\]
+
+\begin{lemma}\label{lem:price}
+At the high price, \(G_*\ge \beta(s\tau+L)\). For \(\tau>0,\ 0<u<1\),
+\begin{align}
+ G_u &\ge u\tau U(u),\qquad U(u)\ge\frac{S(u)}{1+S(u)},\label{eq:base}\\
+ G_u &\ge u\tau U(u)+\frac{L}{1+h}\qquad\text{if }S(u)\le h .
+ \label{eq:extra}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let \(p_i\) be the high-price eligibility probabilities. The indicators
+are pairwise independent, since the tie coins are mutually independent and
+independent of the rewards. Bonferroni gives sale probability at least
+\(s-\sum_{i<j}p_ip_j\ge s-s^2/2=s\beta\).
+Given \(V_i=v>\tau\), the probability that an eligible \(j\ne i\)
+precedes \(i\) is \(p_j/2\) for almost every \(v\). This uses independence
+of the permutation and pairwise independence of the rewards. A union bound
+shows that \(i\) wins with probability at least \(1-s/2\).
+Adding the expected winning excess to the base payment proves the high-price
+inequality of \cite[Lemma~5.4]{aw}, including randomized ties.
+
+At price \(u\tau\) a sale occurs precisely when \(M\ge u\tau\). If \(N\)
+counts eligible items and \(p'_i=\Prob(V_i\ge u\tau)\), then
+\[
+ \E N^2=S(u)^2+S(u)-\sum_i(p'_i)^2 .
+\]
+Apply Cauchy--Schwarz to \(N{\bf1}_{N>0}\) to obtain \eqref{eq:base}
+when \(S(u)>0\). The zero case is immediate.
+
+Now condition on \(V_i=v>\tau\), and let \(K\) count the other items
+eligible at \(u\tau\). Given all values, \(i\) wins with probability
+\(1/(1+K)\), by uniformity of the permutation. For almost every such
+\(v\), pairwise independence gives
+\(\E[K\mid V_i=v]=\sum_{j\ne i}p'_j\le h\) when \(S(u)\le h\).
+Conditional Jensen therefore gives winning probability at least
+\(1/(1+h)\). Its excess over the lower price is at least \(v-\tau\).
+Integrating and summing over \(i\) proves \eqref{eq:extra}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sec}]
+If \(\tau=0\), use the high price alone. Then \(L=\sum_i\E V_i\ge\E M\)
+and \(\beta=5/8\) suffices. Suppose \(\tau>0\). Splitting \(M\) at \(\tau\)
+and bounding its excess by the sum of individual excesses gives
+\begin{equation}\label{eq:target}
+ P(D)\le L+\tau\int_0^1 U(u)\,du .
+\end{equation}
+We specify a measure of total mass \(C\) on prices whose integrated gain
+covers the right side of \eqref{eq:target}. Dividing by \(C\) then gives
+the desired sampling distribution. All densities below are with respect
+to the multiplier \(u\), with realized price \(u\tau\).
+
+\smallskip
+\noindent\emph{Case \(S(\ell)\ge h\).}
+Give the high price mass \(1/\beta=8/5\), give \(\ell\tau\) mass \(3/20\),
+and use density \(1/u\) on \((\ell,1)\). The high price contributes at
+least \(L+s\tau\), which covers \(L\) and the integral through \(s\).
+By \eqref{eq:base}, \(U(\ell)\ge20/21\), so the second atom contributes
+at least \((3/20)\ell\tau(20/21)=(\ell-s)\tau\). This covers the interval
+from \(s\) to \(\ell\), since \(U\le1\). The density covers the remaining
+integral by \eqref{eq:base}. The mass is \(C_{\rm d}=7/4+\log(8/7)\).
+
+\smallskip
+\noindent\emph{Case \(S(\ell)<h\).}
+Set \(\delta=1/160,\ b'=s(1-\delta)=477/640\).
+Give the high price mass \((1-\delta)/\beta=159/100\) and use density
+\(1/u\) on \((b',1)\). The atom covers \((1-\delta)L+b'\tau\).
+The base payments from the density cover
+\(\tau\int_{b'}^1 U(u)\,du\). To cover the missing \(\delta L\),
+use the winning excess on \((\ell,1)\subset(b',1)\). Throughout this
+interval \(S(u)\le S(\ell)<h\), so \eqref{eq:extra} contributes
+at least
+\[
+  \frac{L}{21}\int_\ell^1\frac{du}{u}
+       =\frac{\log(8/7)}{21}L\ \ge\ \frac{L}{160}.
+\]
+The last inequality follows from \(\log(8/7)\ge 2/15>21/160\).
+The mass is \(C_{\rm s}=159/100+\log(640/477)\).
+
+For explicit rational comparisons, put \(t=(y-1)/(y+1)\) for \(y>1\).
+Integrating the geometric series for \(2/(1-t^2)\) yields
+\begin{equation}\label{eq:log}
+ 0\le \log y-2\sum_{j=0}^{m-1}\frac{t^{2j+1}}{2j+1}
+ \le \frac{2t^{2m+1}}{(2m+1)(1-t^2)} .
+\end{equation}
+For \(y=8/7\) the first term is \(2/15\). Substituting \((t,m)=(1/15,3)\)
+and \((163/1117,5)\), respectively, gives
+\[
+ \log(8/7)<\frac{13353140}{10^8},\qquad
+ \log(640/477)<\frac{29395169}{10^8}.
+\]
+Cross multiplication gives \(1/C_{\rm d}>530917/10^6\) and
+\(1/C_{\rm s}>530799/10^6\). The test \(S(\ell)\ge h\) and both price
+distributions depend only on \(F\), so the guarantee holds for every
+admissible coupling of those marginals.
+\end{proof}
+
+\paragraph{Tight count estimates in adversarial order.}
+Equation~\eqref{eq:extra} uses the chance \(1/(1+K)\) of winning a
+uniform race. The scalar estimates on the number of hits have little
+room in the absence of this ordering argument. For \(n\ge2\) and
+\(0<s\le1\), take a uniform subset of size \(N\) with
+\(\Prob(N=2)=s^2(1-1/n)/2\), \(\Prob(N=1)=s-s^2(1-1/n)\), and the
+remaining mass on zero. Its indicators are pairwise independent with
+means \(s/n\), by the factorial moment calculation. Both Bonferroni for
+\(\Prob(N>0)\) and the bound \(\Prob(N=1)\ge\E N-\E[N(N-1)]\) are
+equalities. As \(n\) grows, the maximum individual probability vanishes,
+and \(s/(1+s)\le s-s^2/2\). These count estimates alone yield no uniform
+increase in the adversarial sale coefficient.
+
+\section{Exact certificates for prescribed marginals}
+\label{sec:lp}
+
+Fix finite rational marginals with product support \(\Omega\). To minimize
+the aware ratio over their couplings, give atom \(x\) a nonnegative scaled
+mass \(w_x\), write \(t=\sum_x w_x\), and impose
+\begin{align*}
+ \sum_x w_x\max_i x_i&=1,\\
+ \sum_{x:x_i=v} w_x&=t F_i(\{v\}),&
+ \sum_{x:x_i=v,\,x_j=u}w_x&=t F_i(\{v\})F_j(\{u\})\qquad(i<j).
+\end{align*}
+Normalization ensures \(t>0\). Thus \(w/t\) is an admissible law, and
+every admissible law scales back by its reciprocal prophet value.
+One category per coordinate can be omitted from the marginal and pair
+rows. Subtracting the other cells from a known marginal recovers any
+one-baseline pair cell. The second marginal then recovers the
+two-baseline cell.
+
+For each prefix \(h\) of an atom, let \(m_h\) be the sum of the masses
+extending it. Introduce nonnegative \(B_h\) and minimize \(B_{\varnothing}\)
+subject to
+\[
+ B_h\ge h_{|h|}\,m_h \quad (h\ne\varnothing),\qquad
+ B_h\ge \sum_{v} B_{hv} \quad (|h|<n).
+\]
+Here \(hv\) is the prefix obtained by appending the next observation \(v\).
+For fixed masses the least feasible \(B_h\) are the backward stopping
+values multiplied by prefix mass. This follows by induction from the
+leaves, using the larger of immediate reward and continuation at each
+history. The root therefore equals \(A(D)/P(D)\) at the least feasible
+values. Optimizing the masses gives the minimum over all couplings of
+the prescribed marginals.
+
+\begin{table}[htbp]
+\centering
+\caption{All 17 certified fixed-marginal minima of \(A(D)/P(D)\).
+Each parenthesized count is the support size of the certified law. In
+the lower panel the marginals come from \eqref{eq:law} with \(k=n-2\)
+and \(q=1/600\). A dash marks a size \(r>k\).}
+\label{tab:cert}
+\smallskip
+\begin{tabular}{rll}
+\toprule
+\(n\) & Marginals & Minimum (atoms)\\
+\midrule
+3 & Three binary rewards & \(75/131\) (8)\\
+3 & Ternary, ternary, binary & \(144/205\) (14)\\
+4 & Proposition~\ref{prop:four}, \(q=1/100\) & \(42/85\) (7)\\
+7 & Proposition~\ref{prop:seven}, \(q=1/975\) & \(26/55\) (16)\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{rcccc}
+\toprule
+\(n\) & \(r=2\) & \(r=3\) & \(r=4\) & \(r=5\)\\
+\midrule
+5 & \(1200/2197\) (10) & \(1800/3739\) (8) & --- & ---\\
+6 & \(3000/5317\) (15) & \(900/1873\) (13) & \(15600/32893\) (10) & ---\\
+7 & \(360/623\) (21) & \(1320/2749\) (21) & \(96/203\) (16) & \(12600/26591\) (12)\\
+8 & \(2100/3569\) (28) & \(11700/24373\) (23) & \(11400/24151\) (28) & \(375/793\) (19)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first row of Table~\ref{tab:cert}, the positive rewards are
+\(4/3,2,20\) with probabilities \(3/4,1/4,1/20\), respectively.
+For the second, the first marginal on \((0,1,2)\) is \((1/4,1/2,1/4)\),
+the second is uniform on \((0,2,3)\), and the last pays \(12\) with
+probability \(1/12\) and zero otherwise. A parameter \(r\) specifies
+the marginal values through \(a,b\). The LP permits every coupling
+consistent with those marginals, including couplings outside the count
+construction.
+
+In matrix form, write the program as minimizing \(c^\top v\) with
+\(Ev=f,\ Hv\le0,\ v\ge0\), where \(v\) collects the masses and
+prefix values. Each stored certificate includes \(v\) and multipliers
+\(y,\lambda\). The verifier checks primal feasibility, \(\lambda\le0\),
+\(E^\top y+H^\top\lambda\le c\), and \(f^\top y=c^\top v\) with rational
+arithmetic. Weak duality proves optimality. The verifier then unscales the primal
+atom masses, checks every marginal and every pair cell, and evaluates a
+separate backward stopping recursion using only positive-mass histories.
+The recomputed ratio equals the common objective for all 17 marginal lists.
+Thus \(26/55\) is the exact minimum for its seven marginals. A separate
+enumeration at \(q=1/975\) covers all pure sizes \(2\le r\le k\) for
+\(2\le k\le10\). Seven is the first horizon in this enumeration below
+\(0.473\). The file \texttt{scripts/results.txt} reports every minimum in the scan.
+
+A separate check exercises both price distributions of Theorem~\ref{thm:sec}.
+For fair independent bits \(I,J\), the sparse example has values
+\(I,2J,5(I\mathbin{\mathrm{xor}}J),8/5\). Appending 21 deterministic
+values of \(7/4\) produces the dense example. At \(\tau=2\) the high-price
+tie coin is fair in both. Conditional on each atom, the verifier averages
+over tie coins and the uniformly first eligible item. It splits the price
+integral at the support values and applies \eqref{eq:log} between splits.
+
+\section{Remaining gaps}
+
+Let \(s_0\in(0,1/2)\) be the root of \(s^3-4s^2+6s-2=0\).
+The adversarial lower bound of \cite[Theorem~5.10]{aw} is
+\[
+ c_0=\left(\frac{1}{1-s_0}+
+       \log\frac{2(1-s_0)}{s_0(2-s_0)}\right)^{-1}
+ \in (0.439857,0.439859).
+\]
+The resulting intervals are
+\[
+ c_0\le\adv\le\frac{3}{11-\sqrt{21}},\qquad
+ \frac{530799}{10^6}\le\secra\le0.7235 .
+\]
+Fully independent inputs give the random-order upper bound \cite{gms}.
+Both all-horizon optima remain open. At four known-order arrivals the
+interval is \([c_0,28/57]\), and closing it requires control over all
+marginal lists. The general question of converting an aware guarantee to
+an explicit blind policy \cite[Section~7]{aw} also remains open.
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}
