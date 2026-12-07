@@ -7,6 +7,7 @@ authors:
     given-names: Yuanhongde
     orcid: "https://orcid.org/0009-0002-0915-1481"
 license: MIT
+doi: "10.5281/zenodo.24927837"
 keywords:
   - prophet inequalities
   - pairwise independence
@@ -21,4 +22,5 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0002-0915-1481"
   year: 2026
   month: 12
+  doi: "10.5281/zenodo.24927837"
   notes: "Preprint, December 7, 2026. Manuscript licensed under CC BY 4.0."

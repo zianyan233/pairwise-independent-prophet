@@ -10,7 +10,7 @@ Your random-price argument also led me to a small improvement in prophet secreta
 Section 7 mentions further adversarial improvements. Does the construction above overlap with what you had in mind? I would like to describe the relationship accurately. The draft includes the proofs and a table of 17 fixed-marginal optima with exact certificates.
 
 Manuscript and verification code — https://github.com/zianyan233/pairwise-independent-prophet  
-Archived preprint — [Zenodo DOI]
+Archived preprint — https://doi.org/10.5281/zenodo.24927837
 
 Best,  
 Yuanhongde Wang

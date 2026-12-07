@@ -1,6 +1,6 @@
 # Sharper Bounds for Pairwise-Independent Prophet Inequalities
 
-![Zenodo DOI pending](https://img.shields.io/badge/Zenodo-DOI%20pending-lightgrey)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24927837.svg)](https://doi.org/10.5281/zenodo.24927837)
 
 **Yuanhongde Wang** · December 7, 2026 · cs.DS · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481)
 
@@ -66,6 +66,6 @@ The distribution includes the generated bibliography and cross-reference file so
 
 ## Citation and licenses
 
-Cite Yuanhongde Wang, *Sharper Bounds for Pairwise-Independent Prophet Inequalities*, preprint, December 2026. The Zenodo DOI is pending. [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
+Cite Yuanhongde Wang, *Sharper Bounds for Pairwise-Independent Prophet Inequalities*, preprint, December 2026, [https://doi.org/10.5281/zenodo.24927837](https://doi.org/10.5281/zenodo.24927837). [Citation metadata](CITATION.cff) · [Zenodo metadata](.zenodo.json)
 
 The manuscript and its source are © 2026 Yuanhongde Wang, licensed under CC BY 4.0. The software, certificates and accompanying repository documentation use the MIT License. [Paper license](paper/LICENSE) · [MIT License](LICENSE)
